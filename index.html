@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      media="(prefers-color-scheme: light)"
+      href="/assets/aistudio/app_iocn_light_7c595e2c.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      media="(prefers-color-scheme: dark)"
+      href="/assets/aistudio/app_iocn_dark_7e764516.png"
+    />
+    <link
+      id="dynamic-favicon"
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/app_iocn_light_7c595e2c.png"
+    />
+    <link rel="apple-touch-icon" href="/assets/aistudio/app_iocn_dark_7e764516.png" />
+    <title>CareerPath by TechnoKraft — Student Career &amp; Placement Portal</title>
+    <meta
+      name="description"
+      content="CareerPath by TechnoKraft — Official Student Career &amp; Placement Portal operated by TechnoKraft."
+    />
+    <meta
+      property="og:title"
+      content="CareerPath by TechnoKraft — Student Career &amp; Placement Portal"
+    />
+    <meta
+      property="og:description"
+      content="CareerPath by TechnoKraft — Official Student Career &amp; Placement Portal operated by TechnoKraft."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var isAuthRoute = /^\/(login|signup|forgot-password|reset-password|verify-email)(\/|$)/.test(
+            window.location.pathname || ''
+          );
+          var saved = localStorage.getItem('careerpath_theme_mode');
+          var mode = saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = isAuthRoute
+            ? 'light'
+            : mode === 'system'
+              ? prefersDark
+                ? 'dark'
+                : 'light'
+              : mode;
+          document.documentElement.classList.toggle('dark', resolved === 'dark');
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.style.colorScheme = resolved;
+          var fav = document.getElementById('dynamic-favicon');
+          if (fav) {
+            fav.setAttribute(
+              'href',
+              resolved === 'dark'
+                ? '/assets/aistudio/app_iocn_dark_7e764516.png'
+                : '/assets/aistudio/app_iocn_light_7c595e2c.png'
+            );
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-[#0F172A] antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "CareerBridge — Student Career & Placement Portal",
+  "description": "Internal Student Career & Placement Portal for training institute students with authentication flows and a responsive student placement dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
